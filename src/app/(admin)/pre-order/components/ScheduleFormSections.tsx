@@ -1,5 +1,6 @@
 import { AlarmClockOff, Clock, Link2, LocateFixed, MapPin } from 'lucide-react'
 import { MapsEmbed } from '@/app/components/MapsEmbed'
+import { tomorrowIso } from '@/lib/format'
 import { coordinatesFromMapsUrl } from '@/lib/maps'
 import type { PreOrderSchedule } from '@/types/admin'
 import type { Errors, FormState } from '@/types/preOrder'
@@ -61,6 +62,7 @@ export function ScheduleFormSections({ isEdit, schedule, values, errors, update,
             onChange={(v) => update('date', v)}
             error={errors.date}
             disabled={locked}
+            min={tomorrowIso()}
           />
         </div>
       </Section>

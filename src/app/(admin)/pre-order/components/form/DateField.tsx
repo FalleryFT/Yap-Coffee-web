@@ -10,10 +10,12 @@ interface Props {
   error?: string
   /** Terkunci: tampil seperti biasa tetapi tidak bisa diubah. */
   disabled?: boolean
+  /** Tanggal paling awal yang boleh dipilih (ISO). Tanggal sebelumnya tidak bisa dipilih. */
+  min?: string
 }
 
 // Tampilan "Jumat, 25 Oktober 2024"; input date asli ditaruh transparan di atasnya.
-export function DateField({ label, value, onChange, error, disabled }: Props) {
+export function DateField({ label, value, onChange, error, disabled, min }: Props) {
   const id = useId()
   const inputRef = useRef<HTMLInputElement>(null)
 
@@ -38,6 +40,7 @@ export function DateField({ label, value, onChange, error, disabled }: Props) {
           id={id}
           type="date"
           value={value}
+          min={min}
           disabled={disabled}
           onChange={(event) => onChange(event.target.value)}
           onClick={openPicker}

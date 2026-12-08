@@ -27,10 +27,10 @@ export function OrderTable({ orders, loading, page, totalPages, total, onPage, o
               <Th>Pesanan</Th>
               <Th>Pelanggan</Th>
               <Th>Menu</Th>
-              <Th>Sesi Pickup</Th>
-              <Th>Pembayaran</Th>
-              <Th>Status</Th>
-              <Th>Aksi</Th>
+              <Th className="text-center!">Sesi Pickup</Th>
+              <Th className="text-center!">Pembayaran</Th>
+              <Th className="text-center!">Status</Th>
+              <Th className="text-center!">Aksi</Th>
             </tr>
           </thead>
           <tbody className="divide-y divide-line">

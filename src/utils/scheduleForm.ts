@@ -1,3 +1,4 @@
+import { tomorrowIso } from '@/lib/format'
 import { parseCoordinates, parseGoogleMapsUrl } from '@/lib/maps'
 import type { PreOrderSchedule } from '@/types/admin'
 import type { Errors, FormState, ScheduleFormValues } from '@/types/preOrder'
@@ -49,6 +50,7 @@ export function validate(values: FormState, isEdit = false): Errors {
   if (isEdit) return errors
 
   if (!values.date) errors.date = 'Tanggal wajib dipilih.'
+  else if (values.date < tomorrowIso()) errors.date = 'Tanggal harus setelah hari ini.'
 
   if (!values.mapsUrl.trim()) {
     errors.mapsUrl = 'Link Google Maps wajib diisi.'
