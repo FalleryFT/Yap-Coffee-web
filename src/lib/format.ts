@@ -22,3 +22,10 @@ export function describeDate(iso: string) {
     dateShort: fmt({ weekday: 'long', day: 'numeric', month: 'short', year: 'numeric' }), // Jumat, 25 Okt 2024
   }
 }
+
+// "2026-12-09" (tanggal lokal perangkat, bukan UTC)
+export function tomorrowIso(): string {
+  const d = new Date()
+  d.setDate(d.getDate() + 1)
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+}

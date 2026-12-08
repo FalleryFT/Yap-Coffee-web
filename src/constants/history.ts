@@ -1,6 +1,6 @@
 import type { DropdownOption } from '@/types/history'
 
-export const PAGE_SIZE = 8
+export const PAGE_SIZE = 10
 export const TICK_COUNT = 4
 
 // Bulan berjalan 'YYYY-MM', dihitung dari tanggal perangkat.

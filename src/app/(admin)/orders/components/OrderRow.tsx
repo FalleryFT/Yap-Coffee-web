@@ -1,4 +1,5 @@
-import { CheckCircle2, ChevronDown, CircleX, Clock, Eye} from 'lucide-react'
+import { CheckCircle2, ChevronDown, CircleX, Clock, Eye } from 'lucide-react'
+import { MONTH_ABBR } from '@/constants/months'
 import { flow, pill } from '@/constants/orders'
 import type { Order, OrderStatus } from '@/types/orders'
 import { shortDate } from '@/utils/history'
@@ -10,6 +11,12 @@ interface Props {
   /** Kolom Aksi hanya tampil jika onDetail dan onCancel diisi (dipakai di halaman Orders). */
   onDetail?: (order: Order) => void
   onCancel?: (order: Order) => void
+}
+
+// "2026-12-08" → "8 Des"
+const pickupDate = (iso: string) => {
+  const [, m = '1', d = '1'] = iso.split('-')
+  return `${Number(d)} ${MONTH_ABBR[Number(m) - 1]}`
 }
 
 export function OrderRow({ order: o, onStatus, onDetail, onCancel }: Props) {
@@ -41,14 +48,15 @@ export function OrderRow({ order: o, onStatus, onDetail, onCancel }: Props) {
       </td>
 
       {/* Sesi pickup */}
-      <td className="whitespace-nowrap px-4 py-3.5">
-        <span className="inline-flex rounded-lg bg-sand px-2.5 py-1.5 text-[13px] font-bold text-ink">
-          {o.window.replace(' - ', ' – ')}
+      <td className="whitespace-nowrap px-4 py-3.5 text-center!">
+        <span className="inline-flex flex-col items-center rounded-lg bg-sand px-2.5 py-1.5">
+          <span className="text-[11px] font-semibold text-bark">{pickupDate(o.kloter.date)}</span>
+          <span className="text-[13px] font-bold text-ink">{o.window.replace(' - ', ' – ')}</span>
         </span>
       </td>
 
       {/* Pembayaran */}
-      <td className="whitespace-nowrap px-4 py-3.5">
+      <td className="whitespace-nowrap px-4 py-3.5 text-center!">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-sand px-2.5 py-1 text-[12px] text-espresso">
           {o.paid === false ? <Clock size={12} /> : <CheckCircle2 size={12} />}
           {o.pay}
@@ -56,7 +64,7 @@ export function OrderRow({ order: o, onStatus, onDetail, onCancel }: Props) {
       </td>
 
       {/* Status (dropdown pill) */}
-      <td className="whitespace-nowrap px-4 py-3.5">
+      <td className="whitespace-nowrap px-4 py-3.5 text-center!">
         {done ? (
           // Selesai dan Dibatalkan final: tampil sebagai label, bukan dropdown.
           <span
@@ -87,7 +95,7 @@ export function OrderRow({ order: o, onStatus, onDetail, onCancel }: Props) {
 
       {/* Aksi */}
       {showActions && (
-        <td className="whitespace-nowrap px-4 py-3.5">
+        <td className="whitespace-nowrap px-4 py-3.5 text-center!">
           <div className="flex items-center justify-center gap-1.5">
             <IconBtn label="Lihat detail" onClick={() => onDetail?.(o)}>
               <Eye size={16} />

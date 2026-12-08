@@ -1,7 +1,7 @@
 import type { OrderStatus, OrderStatsData } from '@/types/orders'
 
 // Jumlah pesanan per halaman di tabel Orders
-export const ORDERS_PAGE_SIZE = 20
+export const ORDERS_PAGE_SIZE = 10
 
 // Daftar pilihan di dropdown status (tanpa "Dibatalkan")
 export const flow: OrderStatus[] = ['Baru Masuk', 'Diproses', 'Siap Ambil', 'Selesai']

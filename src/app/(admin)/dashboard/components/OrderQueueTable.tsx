@@ -24,15 +24,15 @@ export function OrderQueueTable({ rows, total, loading, query, onQuery, onStatus
       <QueueHeader query={query} onQuery={onQuery} />
 
       <div className="overflow-x-auto px-6">
-        <table className="w-full min-w-[56rem] border-collapse">
+        <table className="w-full min-w-[56rem] border-collapse [&_th]:text-left [&_td]:text-left">
           <thead className="border-y border-line bg-sand/70">
             <tr>
               <Th>Pesanan</Th>
               <Th>Pelanggan</Th>
               <Th>Menu</Th>
-              <Th>Sesi Pickup</Th>
-              <Th>Pembayaran</Th>
-              <Th>Status</Th>
+              <Th className="text-center!">Sesi Pickup</Th>
+              <Th className="text-center!">Pembayaran</Th>
+              <Th className="text-center!">Status</Th>
             </tr>
           </thead>
           <tbody className="divide-y divide-line">
